@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task &amp; Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="todo.js"></script>
+  <script defer src="tictactoe.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">✓×○</span>
+        <div>
+          <h1>Task &amp; Tic-Tac-Toe</h1>
+          <p class="subtitle">Stay productive, then take a quick break.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-grid">
+      <!-- To-Do Panel -->
+      <section class="panel todo-panel" aria-labelledby="todo-heading">
+        <div class="panel-header">
+          <h2 id="todo-heading">To-Do List</h2>
+          <span id="todo-count" class="count-pill">0 items left</span>
+        </div>
+
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <label for="todo-input" class="sr-only">New task</label>
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="What needs to be done?"
+            aria-label="New task"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+
+        <div class="todo-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="active">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+          <button type="button" id="todo-clear-completed" class="btn btn-ghost">
+            Clear completed
+          </button>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      </section>
+
+      <!-- Tic-Tac-Toe Panel -->
+      <section class="panel ttt-panel" aria-labelledby="ttt-heading">
+        <div class="panel-header">
+          <h2 id="ttt-heading">Tic-Tac-Toe</h2>
+          <div class="mode-control">
+            <label for="ttt-mode" class="sr-only">Game mode</label>
+            <select id="ttt-mode" aria-label="Game mode">
+              <option value="2p">2 Players</option>
+              <option value="cpu">vs CPU</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scoreboard" aria-label="Scoreboard">
+          <div class="score-card score-x">
+            <span class="score-label">Player X</span>
+            <strong id="ttt-score-x" class="score-value">0</strong>
+          </div>
+          <div class="score-card score-draw">
+            <span class="score-label">Draws</span>
+            <strong id="ttt-score-draw" class="score-value">0</strong>
+          </div>
+          <div class="score-card score-o">
+            <span class="score-label">Player O</span>
+            <strong id="ttt-score-o" class="score-value">0</strong>
+          </div>
+        </div>
+
+        <p id="ttt-status" class="ttt-status" aria-live="polite">Player X's turn</p>
+
+        <div id="ttt-board" class="ttt-board" role="grid" aria-label="Tic-Tac-Toe board">
+          <button type="button" class="ttt-cell" data-index="0" aria-label="Cell 1"></button>
+          <button type="button" class="ttt-cell" data-index="1" aria-label="Cell 2"></button>
+          <button type="button" class="ttt-cell" data-index="2" aria-label="Cell 3"></button>
+          <button type="button" class="ttt-cell" data-index="3" aria-label="Cell 4"></button>
+          <button type="button" class="ttt-cell" data-index="4" aria-label="Cell 5"></button>
+          <button type="button" class="ttt-cell" data-index="5" aria-label="Cell 6"></button>
+          <button type="button" class="ttt-cell" data-index="6" aria-label="Cell 7"></button>
+          <button type="button" class="ttt-cell" data-index="7" aria-label="Cell 8"></button>
+          <button type="button" class="ttt-cell" data-index="8" aria-label="Cell 9"></button>
+        </div>
+
+        <div class="ttt-actions">
+          <button type="button" id="ttt-reset" class="btn btn-primary">New Round</button>
+          <button type="button" id="ttt-reset-scores" class="btn btn-ghost">Reset Scores</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

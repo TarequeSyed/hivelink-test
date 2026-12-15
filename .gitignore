@@ -1,0 +1,4 @@
+# HiveLink local cache (never commit)
+.hivelink/
+# HiveLink local cache (never commit)
+hivelink.config.json
